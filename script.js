@@ -1,4 +1,6 @@
 /**
+ * Dữ liệu các chương Đạo Đức Kinh.
+ * Thêm nội dung vào trường "title" để hiển thị tiêu đề sau chữ "Chương ...".
  */
 const chaptersData = [
     {
@@ -72,6 +74,16 @@ const OWNER_AUTH = {
     // Mã băm SHA-256 của mật khẩu mặc định "DaoDucKinh@2026" — hãy đổi bằng hàm sha256 của mật khẩu riêng bạn
     passwordHash: 'e6b58f2b74046f0e4a52b709c65c40e34452b74b0d92c9e8d3b3275852b633c0',
     sessionKey: 'ddk_owner_session_v1'
+};
+
+// Cấu hình Cách 2 (Bán tự động): đọc dữ liệu chung từ chapters-data.json trên GitHub
+const GITHUB_STORAGE = {
+    enabled: false, // Giữ false để không nhúng token vào mã nguồn
+    owner: 'lamtrangia',
+    repo: 'dao_duc_kinh',
+    branch: 'main',
+    path: 'chapters-data.json',
+    remoteSha: null
 };
 
 function isOwnerLoggedIn() {
@@ -170,6 +182,89 @@ function getFullTitle(ch) {
     return ch.title ? `Chương ${ch.num}: ${ch.title}` : `Chương ${ch.num}`;
 }
 
+function getChapterStorageValues(ch) {
+    const savedNghia = localStorage.getItem(`ddk_nghia_${ch.num}`);
+    const savedVan = localStorage.getItem(`ddk_van_${ch.num}`);
+    const savedNote = localStorage.getItem(`ddk_note_${ch.num}`);
+    return {
+        dichNghia: savedNghia !== null ? savedNghia : (ch.dichNghia || ''),
+        dichVan: savedVan !== null ? savedVan : (ch.dichVan || ''),
+        note: savedNote !== null ? savedNote : (ch.defaultNote || '')
+    };
+}
+
+// Gom dữ liệu hiện tại (ưu tiên localStorage nếu có) để xuất ra chapters-data.json
+function buildChaptersSnapshot() {
+    return chaptersData.map(ch => {
+        const vals = getChapterStorageValues(ch);
+        return {
+            num: ch.num,
+            title: ch.title || '',
+            dichNghia: vals.dichNghia,
+            dichVan: vals.dichVan,
+            defaultNote: vals.note
+        };
+    });
+}
+
+// Tải file chapters-data.json về máy (chỉ dành cho chủ trang đã đăng nhập)
+function downloadChaptersJson() {
+    if (!isOwnerLoggedIn()) {
+        openAuthModal();
+        return;
+    }
+    const dataStr = JSON.stringify(buildChaptersSnapshot(), null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'chapters-data.json';
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+
+// Tải dữ liệu chung từ chapters-data.json để mọi người xem đều thấy
+async function loadRemoteChaptersJson() {
+    if (!GITHUB_STORAGE.owner || !GITHUB_STORAGE.repo || !GITHUB_STORAGE.path) return;
+    const url = `https://api.github.com/repos/${GITHUB_STORAGE.owner}/${GITHUB_STORAGE.repo}/contents/${GITHUB_STORAGE.path}?ref=${encodeURIComponent(GITHUB_STORAGE.branch)}`;
+    try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        GITHUB_STORAGE.remoteSha = data.sha || null;
+        if (!data.content) return;
+
+        const decoded = new TextDecoder().decode(
+            Uint8Array.from(atob(data.content.replace(/\n/g, '')), c => c.charCodeAt(0))
+        );
+        const list = JSON.parse(decoded);
+        if (!Array.isArray(list)) return;
+
+        list.forEach(item => {
+            const target = chaptersData.find(c => c.num === item.num);
+            if (!target) return;
+            if (typeof item.title === 'string') target.title = item.title;
+            if (typeof item.dichNghia === 'string') {
+                target.dichNghia = item.dichNghia;
+                localStorage.setItem(`ddk_nghia_${item.num}`, item.dichNghia);
+            }
+            if (typeof item.dichVan === 'string') {
+                target.dichVan = item.dichVan;
+                localStorage.setItem(`ddk_van_${item.num}`, item.dichVan);
+            }
+            if (typeof item.defaultNote === 'string') {
+                target.defaultNote = item.defaultNote;
+                localStorage.setItem(`ddk_note_${item.num}`, item.defaultNote);
+            }
+        });
+        renderChapters();
+    } catch (e) {
+        console.warn('Không thể tải chapters-data.json từ GitHub:', e);
+    }
+}
+
 // Khởi tạo giao diện danh sách các chương
 function renderChapters() {
     const grid = document.getElementById('chapterGrid');
@@ -178,7 +273,7 @@ function renderChapters() {
 
     const filtered = chaptersData.filter(ch => {
         const matchPart = currentFilter === 'all' || ch.part === currentFilter;
-        const matchText = 
+        const matchText =
             `chương ${ch.num}`.includes(keyword) ||
             (ch.title && ch.title.toLowerCase().includes(keyword)) ||
             ch.original.toLowerCase().includes(keyword);
@@ -195,10 +290,8 @@ function renderChapters() {
         card.className = 'chapter-card';
         card.onclick = () => openChapter(ch.num);
 
-        const hasSavedContent = 
-            localStorage.getItem(`ddk_nghia_${ch.num}`) ||
-            localStorage.getItem(`ddk_van_${ch.num}`) ||
-            localStorage.getItem(`ddk_note_${ch.num}`);
+        const vals = getChapterStorageValues(ch);
+        const hasSavedContent = Boolean(vals.dichNghia || vals.dichVan || vals.note);
 
         card.innerHTML = `
             <div>
@@ -241,13 +334,10 @@ function openChapter(num) {
     document.getElementById('d-original').textContent = ch.original;
 
     // Tải nội dung đã lưu (Dịch nghĩa, Dịch văn, Luận giải)
-    const savedNghia = localStorage.getItem(`ddk_nghia_${ch.num}`);
-    const savedVan = localStorage.getItem(`ddk_van_${ch.num}`);
-    const savedNote = localStorage.getItem(`ddk_note_${ch.num}`);
-
-    document.getElementById('d-dich-nghia').value = savedNghia !== null ? savedNghia : (ch.dichNghia || '');
-    document.getElementById('d-dich-van').value = savedVan !== null ? savedVan : (ch.dichVan || '');
-    document.getElementById('d-note').value = savedNote !== null ? savedNote : (ch.defaultNote || '');
+    const vals = getChapterStorageValues(ch);
+    document.getElementById('d-dich-nghia').value = vals.dichNghia;
+    document.getElementById('d-dich-van').value = vals.dichVan;
+    document.getElementById('d-note').value = vals.note;
     document.getElementById('saveStatus').style.opacity = '0';
 
     // Cập nhật nút chuyển chương
@@ -287,6 +377,10 @@ function saveNote() {
         localStorage.setItem(`ddk_nghia_${ch.num}`, nghiaText);
         localStorage.setItem(`ddk_van_${ch.num}`, vanText);
         localStorage.setItem(`ddk_note_${ch.num}`, noteText);
+        ch.dichNghia = nghiaText;
+        ch.dichVan = vanText;
+        ch.defaultNote = noteText;
+
         const status = document.getElementById('saveStatus');
         status.style.opacity = '1';
         setTimeout(() => { status.style.opacity = '0'; }, 2500);
@@ -298,3 +392,4 @@ function saveNote() {
 // Chạy lần đầu khi tải trang
 applyEditPermissions();
 renderChapters();
+loadRemoteChaptersJson();
