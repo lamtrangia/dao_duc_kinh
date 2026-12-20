@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đạo Đức Kinh - Ghi chú & Luận giải</title>
+    <!-- Sử dụng Google Fonts: Noto Serif cho nét cổ điển, Inter cho nội dung dễ đọc -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Liên kết tới tệp CSS riêng -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- HEADER -->
+    <header>
+        <div class="subtitle">Lão Tử · 道德經</div>
+        <h1>Đạo Đức Kinh</h1>
+        <p class="header-desc">Trang chủ tổng hợp nội dung chính của từng chương. Chọn một chương bất kỳ để đọc chi tiết và ghi chú luận giải, cảm nhận cá nhân.</p>
+    </header>
+
+    <!-- TRANG CHỦ: DANH SÁCH CÁC CHƯƠNG -->
+    <main id="home-view">
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm số chương hoặc từ khóa..." oninput="filterChapters()">
+            </div>
+            <div class="filter-btns">
+                <button class="btn-filter active" onclick="setPartFilter('all', this)">Tất cả</button>
+                <button class="btn-filter" onclick="setPartFilter('dao', this)">Đạo Kinh (1–37)</button>
+                <button class="btn-filter" onclick="setPartFilter('duc', this)">Đức Kinh (38–81)</button>
+            </div>
+        </div>
+
+        <div class="chapter-grid" id="chapterGrid">
+            <!-- Các thẻ chương sẽ được render tự động bằng JavaScript -->
+        </div>
+    </main>
+
+    <!-- TRANG RIÊNG: CHI TIẾT & LUẬN GIẢI TỪNG CHƯƠNG -->
+    <section id="detail-view">
+        <button class="back-btn" onclick="goHome()">← Quay lại Trang chủ</button>
+
+        <article class="detail-card">
+            <h2 class="detail-title" id="d-title">Chương 1</h2>
+            <div class="detail-meta" id="d-meta">Đạo Kinh · Nguyên tác & Bản dịch tham khảo</div>
+
+            <span class="section-label">Nguyên văn (Chữ Hán phồn thể)</span>
+            <div class="original-text" id="d-original"></div>
+
+            <div class="commentary-box">
+                <div class="field-group">
+                    <span class="section-label">Dịch nghĩa (tự chỉnh sửa)</span>
+                    <textarea id="d-dich-nghia" placeholder="Nhập phần dịch nghĩa từng câu / từ khóa của bạn..."></textarea>
+                </div>
+
+                <div class="field-group">
+                    <span class="section-label">Dịch văn (tự chỉnh sửa)</span>
+                    <textarea id="d-dich-van" placeholder="Nhập bản dịch văn mượt mà của bạn..."></textarea>
+                </div>
+
+                <div class="field-group">
+                    <span class="section-label">Luận giải & Cảm nhận cá nhân</span>
+                    <textarea id="d-note" class="note-area" placeholder="Viết suy ngẫm, bài học hoặc ghi chú của bạn về chương này..."></textarea>
+                </div>
+
+                <div class="save-bar">
+                    <span class="save-status" id="saveStatus">✓ Đã lưu toàn bộ nội dung vào trình duyệt!</span>
+                    <button class="btn-save" onclick="saveNote()">Lưu thay đổi</button>
+                </div>
+            </div>
+        </article>
+
+        <div class="chapter-nav">
+            <button class="nav-btn" id="prevBtn" onclick="navigateChapter(-1)">← Chương trước</button>
+            <button class="nav-btn" id="nextBtn" onclick="navigateChapter(1)">Chương sau →</button>
+        </div>
+    </section>
+
+    <footer>
+        Sổ tay nghiên cứu Đạo Đức Kinh cá nhân · Dữ liệu ghi chú được lưu cục bộ trên trình duyệt của bạn.
+    </footer>
+</div>
+
+<!-- Liên kết tới tệp JavaScript riêng -->
+<script src="script.js"></script>
+</body>
+</html>
