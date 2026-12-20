@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <!-- Liên kết tới tệp CSS riêng -->
-    <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,9 +16,13 @@
 <div class="container">
     <!-- HEADER -->
     <header>
-        <div class="subtitle">Lão Tử</div>
+        <div class="subtitle">Lão Tử · 道德經</div>
         <h1>Đạo Đức Kinh</h1>
-        <p class="header-desc">Cảm nhận cá nhân sau những dòng của Đạo Đức Kinh.</p>
+        <p class="header-desc">Trang chủ tổng hợp nội dung chính của từng chương. Chọn một chương bất kỳ để đọc chi tiết và ghi chú luận giải, cảm nhận cá nhân.</p>
+        <div class="auth-bar">
+            <span class="auth-status" id="authStatus">Chế độ xem (Chỉ đọc)</span>
+            <button type="button" class="btn-secondary" id="authToggleBtn" onclick="openAuthModal()">Đăng nhập chỉnh sửa</button>
+        </div>
     </header>
 
     <!-- TRANG CHỦ: DANH SÁCH CÁC CHƯƠNG -->
@@ -69,7 +72,7 @@
 
                 <div class="save-bar">
                     <span class="save-status" id="saveStatus">✓ Đã lưu toàn bộ nội dung vào trình duyệt!</span>
-                    <button class="btn-save" onclick="saveNote()">Lưu thay đổi</button>
+                    <button class="btn-save" id="saveBtn" onclick="saveNote()">Lưu thay đổi</button>
                 </div>
             </div>
         </article>
@@ -83,6 +86,29 @@
     <footer>
         Sổ tay nghiên cứu Đạo Đức Kinh cá nhân · Dữ liệu ghi chú được lưu cục bộ trên trình duyệt của bạn.
     </footer>
+</div>
+
+<!-- Modal đăng nhập dành cho chủ trang -->
+<div class="auth-modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <h3 id="authModalTitle">Đăng nhập chế độ chỉnh sửa</h3>
+        <p class="auth-desc">Chỉ tài khoản chủ trang mới có thể sửa Dịch nghĩa, Dịch văn và Luận giải.</p>
+        <form onsubmit="submitLogin(event)">
+            <div class="field-group">
+                <label class="section-label" for="authUser">Tên đăng nhập</label>
+                <input type="text" id="authUser" autocomplete="username" required>
+            </div>
+            <div class="field-group">
+                <label class="section-label" for="authPass">Mật khẩu</label>
+                <input type="password" id="authPass" autocomplete="current-password" required>
+            </div>
+            <div class="auth-error" id="authError"></div>
+            <div class="auth-actions">
+                <button type="button" class="btn-secondary" onclick="closeAuthModal()">Hủy</button>
+                <button type="submit" class="btn-save">Đăng nhập</button>
+            </div>
+        </form>
+    </div>
 </div>
 
 <!-- Liên kết tới tệp JavaScript riêng -->
