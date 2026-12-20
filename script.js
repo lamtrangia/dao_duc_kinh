@@ -71,8 +71,8 @@ let currentChapterIndex = 0;
 // Cấu hình tài khoản chủ trang (bạn nên đổi trước khi xuất bản)
 const OWNER_AUTH = {
     username: 'admin',
-    // Mã băm SHA-256 của mật khẩu mặc định "DaoDucKinh@2026" — hãy đổi bằng hàm sha256 của mật khẩu riêng bạn
-    passwordHash: 'e6b58f2b74046f0e4a52b709c65c40e34452b74b0d92c9e8d3b3275852b633c0',
+    // Mã băm SHA-256 của mật khẩu "DaoDucKinh@2026"
+    passwordHash: '6e6d56f91e066e9fb91616b877920892c5412b71d7cfdd1f48aa10a5e9f31d0c',
     sessionKey: 'ddk_owner_session_v1'
 };
 
