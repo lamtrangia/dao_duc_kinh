@@ -71,8 +71,7 @@ let currentChapterIndex = 0;
 // Cấu hình tài khoản chủ trang (bạn nên đổi trước khi xuất bản)
 const OWNER_AUTH = {
     username: 'admin',
-    // Mã băm SHA-256 của mật khẩu "DaoDucKinh@2026"
-    passwordHash: '6e6d56f91e066e9fb91616b877920892c5412b71d7cfdd1f48aa10a5e9f31d0c',
+    passwordPlain: 'DaoDucKinh@2026',
     sessionKey: 'ddk_owner_session_v1'
 };
 
@@ -156,7 +155,8 @@ async function submitLogin(event) {
 
     try {
         const inputHash = await hashPassword(passInput);
-        if (userInput === OWNER_AUTH.username && inputHash === OWNER_AUTH.passwordHash) {
+        const expectedHash = OWNER_AUTH.passwordHash || await hashPassword(OWNER_AUTH.passwordPlain);
+        if (userInput === OWNER_AUTH.username && inputHash === expectedHash) {
             sessionStorage.setItem(OWNER_AUTH.sessionKey, 'authenticated');
             closeAuthModal();
             applyEditPermissions();
