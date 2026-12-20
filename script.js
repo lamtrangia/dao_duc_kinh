@@ -1,6 +1,4 @@
 /**
- * Dữ liệu mẫu các chương Đạo Đức Kinh.
- * Thêm nội dung vào trường "title" để hiển thị tiêu đề sau chữ "Chương ...".
  */
 const chaptersData = [
     {
@@ -67,6 +65,105 @@ const chaptersData = [
 
 let currentFilter = 'all';
 let currentChapterIndex = 0;
+
+// Cấu hình tài khoản chủ trang (bạn nên đổi trước khi xuất bản)
+const OWNER_AUTH = {
+    username: 'admin',
+    // Mã băm SHA-256 của mật khẩu mặc định "DaoDucKinh@2026" — hãy đổi bằng hàm sha256 của mật khẩu riêng bạn
+    passwordHash: 'e6b58f2b74046f0e4a52b709c65c40e34452b74b0d92c9e8d3b3275852b633c0',
+    sessionKey: 'ddk_owner_session_v1'
+};
+
+function isOwnerLoggedIn() {
+    try {
+        return sessionStorage.getItem(OWNER_AUTH.sessionKey) === 'authenticated';
+    } catch (e) {
+        return false;
+    }
+}
+
+async function hashPassword(plainText) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(plainText);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+}
+
+function applyEditPermissions() {
+    const canEdit = isOwnerLoggedIn();
+    const statusEl = document.getElementById('authStatus');
+    const toggleBtn = document.getElementById('authToggleBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const fields = ['d-dich-nghia', 'd-dich-van', 'd-note'];
+
+    if (statusEl) {
+        statusEl.textContent = canEdit ? 'Đang đăng nhập (Được sửa)' : 'Chế độ xem (Chỉ đọc)';
+        statusEl.classList.toggle('is-owner', canEdit);
+    }
+
+    if (toggleBtn) {
+        toggleBtn.textContent = canEdit ? 'Đăng xuất' : 'Đăng nhập chỉnh sửa';
+        toggleBtn.onclick = canEdit ? logoutOwner : openAuthModal;
+    }
+
+    fields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.readOnly = !canEdit;
+    });
+
+    if (saveBtn) {
+        saveBtn.disabled = !canEdit;
+        saveBtn.title = canEdit ? '' : 'Đăng nhập để lưu thay đổi';
+    }
+}
+
+function openAuthModal() {
+    const modal = document.getElementById('authModal');
+    const errEl = document.getElementById('authError');
+    if (errEl) errEl.textContent = '';
+    document.getElementById('authUser').value = '';
+    document.getElementById('authPass').value = '';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.getElementById('authUser').focus();
+}
+
+function closeAuthModal() {
+    const modal = document.getElementById('authModal');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+}
+
+async function submitLogin(event) {
+    event.preventDefault();
+    const userInput = document.getElementById('authUser').value.trim();
+    const passInput = document.getElementById('authPass').value;
+    const errEl = document.getElementById('authError');
+
+    try {
+        const inputHash = await hashPassword(passInput);
+        if (userInput === OWNER_AUTH.username && inputHash === OWNER_AUTH.passwordHash) {
+            sessionStorage.setItem(OWNER_AUTH.sessionKey, 'authenticated');
+            closeAuthModal();
+            applyEditPermissions();
+        } else {
+            errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu.';
+        }
+    } catch (e) {
+        errEl.textContent = 'Trình duyệt không hỗ trợ xác thực cục bộ.';
+    }
+}
+
+function logoutOwner() {
+    try {
+        sessionStorage.removeItem(OWNER_AUTH.sessionKey);
+    } catch (e) {
+        console.error('Không thể đăng xuất:', e);
+    }
+    applyEditPermissions();
+}
 
 // Hàm tạo tiêu đề đầy đủ (ví dụ: "Chương 1: Thể Đạo" hoặc chỉ "Chương 1" nếu chưa có title)
 function getFullTitle(ch) {
@@ -159,6 +256,7 @@ function openChapter(num) {
 
     document.getElementById('home-view').style.display = 'none';
     document.getElementById('detail-view').style.display = 'block';
+    applyEditPermissions();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -176,6 +274,11 @@ function navigateChapter(direction) {
 }
 
 function saveNote() {
+    if (!isOwnerLoggedIn()) {
+        openAuthModal();
+        return;
+    }
+
     const ch = chaptersData[currentChapterIndex];
     const nghiaText = document.getElementById('d-dich-nghia').value;
     const vanText = document.getElementById('d-dich-van').value;
@@ -193,4 +296,5 @@ function saveNote() {
 }
 
 // Chạy lần đầu khi tải trang
+applyEditPermissions();
 renderChapters();
