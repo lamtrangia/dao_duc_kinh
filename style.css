@@ -13,7 +13,7 @@
 --font-kai: 'TW-Kai', 'LXGW WenKai TC', 'DFKai-SB', 'BiauKai', 'Kaiti TC', 'Noto Serif', serif;
 }
 
-{
+*{
 box-sizing: border-box;
 margin: 0;
 padding: 0;
@@ -177,7 +177,7 @@ font-weight: 500;
 }
 
 .chapter-excerpt {
-font-family: 'Noto Serif', serif;
+font-family: var(--font-kai);
 font-size: 0.98rem;
 color: var(--text-main);
 margin-bottom: 16px;
@@ -270,7 +270,7 @@ display: block;
 }
 
 .original-text {
-font-family: 'Noto Serif', serif;
+font-family: var(--font-kai);
 font-size: 1.25rem;
 line-height: 1.9;
 margin-bottom: 24px;
