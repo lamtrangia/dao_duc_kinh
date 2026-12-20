@@ -384,3 +384,149 @@ font-size: 0.85rem;
 margin-top: 40px;
 border-top: 1px solid var(--border-color);
 }
+.header-desc {
+color: var(--text-muted);
+max-width: 600px;
+margin: 0 auto;
+font-size: 0.95rem;
+}
+
+.auth-bar {
+margin-top: 18px;
+display: inline-flex;
+align-items: center;
+gap: 10px;
+padding: 6px 12px;
+border-radius: 999px;
+border: 1px solid var(--border-color);
+background-color: var(--card-bg);
+}
+
+.auth-status {
+font-size: 0.85rem;
+color: var(--text-muted);
+}
+
+.auth-status.is-owner {
+color: var(--accent-color);
+font-weight: 600;
+}
+
+/* Thanh tìm kiếm & Bộ lọc /
+/ ... existing code ... */
+.field-group textarea:focus {
+border-color: var(--accent-color);
+}
+
+.field-group textarea:read-only {
+opacity: 0.8;
+cursor: not-allowed;
+border-style: dashed;
+}
+
+.save-bar {
+/* ... existing code ... */
+.btn-save:hover {
+background-color: var(--accent-hover);
+}
+
+.btn-save:disabled {
+opacity: 0.4;
+cursor: not-allowed;
+}
+
+.save-status {
+/* ... existing code ... */
+footer {
+text-align: center;
+padding: 40px 20px 20px;
+color: var(--text-muted);
+font-size: 0.85rem;
+margin-top: 40px;
+border-top: 1px solid var(--border-color);
+}
+
+/* Modal đăng nhập */
+.auth-modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.75);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 20px;
+z-index: 999;
+}
+
+.auth-modal-backdrop.open {
+display: flex;
+}
+
+.auth-modal {
+width: 100%;
+max-width: 400px;
+background-color: var(--card-bg);
+border: 1px solid var(--border-color);
+border-radius: var(--radius);
+padding: 28px;
+box-shadow: var(--shadow-md);
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+.auth-modal h3 {
+font-family: 'Noto Serif', serif;
+font-size: 1.35rem;
+}
+
+.auth-desc {
+color: var(--text-muted);
+font-size: 0.88rem;
+}
+
+.auth-modal input {
+width: 100%;
+padding: 11px 14px;
+border-radius: 8px;
+border: 1px solid var(--border-color);
+background-color: var(--bg-color);
+color: var(--text-main);
+font-family: inherit;
+font-size: 0.95rem;
+outline: none;
+}
+
+.auth-modal input:focus {
+border-color: var(--accent-color);
+}
+
+.auth-error {
+color: #fca5a5;
+font-size: 0.85rem;
+min-height: 20px;
+}
+
+.auth-actions {
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+margin-top: 6px;
+}
+
+.btn-secondary {
+padding: 8px 16px;
+border-radius: 8px;
+border: 1px solid var(--border-color);
+background-color: var(--card-bg);
+color: var(--text-main);
+font-size: 0.85rem;
+font-weight: 500;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+border-color: var(--accent-color);
+color: var(--accent-color);
+}
