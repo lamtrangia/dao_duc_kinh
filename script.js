@@ -359,7 +359,18 @@ function setPartFilter(part, btn) {
 function filterChapters() {
     renderChapters();
 }
+// Tự động giãn chiều cao ô nhập theo đúng nội dung (bỏ thanh cuộn trong ô)
+function autoResizeTextarea(el) {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+}
 
+function autoResizeDetailFields() {
+    ['d-dich-nghia', 'd-dich-van', 'd-note'].forEach(id => {
+        autoResizeTextarea(document.getElementById(id));
+    });
+}
 // Mở trang chi tiết của một chương
 function openChapter(num) {
     const index = chaptersData.findIndex(c => c.num === num);
