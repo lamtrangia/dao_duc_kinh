@@ -24,6 +24,16 @@ const chaptersData = [
         defaultNote: ""
     },
     {
+        num: 3,
+        title: "Bất thượng hiền, sử dân bất tranh",
+        part: 'dao',
+        partName: 'Đạo Kinh',
+        original: "不尚賢，使民不爭；\n不貴難得之貨，使民不為盜；\n不見可欲，使民心不亂。\n是以聖人之治，\n虛其心，實其腹，\n弱其志，強其骨。\n常使民無知無欲。\n使夫智者不敢為也。\n為無為，則無不治。",
+        dichNghia: "",
+        dichVan: "",
+        defaultNote: ""
+    },
+    {
         num: 8,
         title: "Thượng thiện nhược thủy",
         part: 'dao',
