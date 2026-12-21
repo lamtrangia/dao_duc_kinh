@@ -8,8 +8,8 @@ const chaptersData = [
         title: "Đạo khả đạo phi thường đạo",
         part: 'dao',
         partName: 'Đạo Kinh',
-        original: "道可道，非常道。\n名可名，非常名。\n無名天地之始；有名萬物之母。\n故常無，欲以觀其妙；常有，欲以觀其徼。\n此兩者，同出而異名，同謂之玄。\n玄之又玄，眾妙之門。",
-        dichNghia: "",
+        original: "道可道，非常道。\n名可名，非常名。\n無名天地之始；有名萬物之母。\n故\n常無欲以觀其妙；\n常有欲以觀其徼。\n此兩者同，出而異名，同謂之玄。\n玄之又玄，眾妙之門。",
+        dichNghia: "Đạo khả đạo phi thường đạo.\nDanh khả danh phi thường danh.\nVô danh thiên địa chi thủy, hữu danh thiên địa chi mẫu.\nCố\nThường vô dục dĩ quan kỳ diệu,\nThường hữu dục dĩ quan kỳ kiếu.\nThủ lưỡng giả đồng, xuất nhi dị danh, đồng vị chi huyền.\nHuyền chi hựu huyền, chúng diệu chi môn.",
         dichVan: "",
         defaultNote: ""
     },
@@ -29,6 +29,35 @@ const chaptersData = [
         part: 'dao',
         partName: 'Đạo Kinh',
         original: "不尚賢，使民不爭；\n不貴難得之貨，使民不為盜；\n不見可欲，使民心不亂。\n是以聖人之治，\n虛其心，實其腹，\n弱其志，強其骨。\n常使民無知無欲。\n使夫智者不敢為也。\n為無為，則無不治。",
+        dichNghia: "",
+        dichVan: "",
+        defaultNote: ""
+    },
+{	num: 4,
+	title: "Đạo xung nhi dụng ",
+	part: 'dao',
+        partName: 'Đạo Kinh',
+	original:"道沖而用之或不盈，淵兮似萬物之宗；\n挫其銳，解其紛，和其光，同其塵，\n湛兮似或存。\n吾不知誰之子，象帝之先。",
+	dichNghia: "",
+        dichVan: "",
+        defaultNote: ""
+},
+    {
+        num: 5,
+        title: "Thiên địa bất nhân, dĩ vạn vật vi sô cẩu",
+        part: 'dao',
+        partName: 'Đạo Kinh',
+        original: "天地不仁，以萬物為芻狗；\n聖人不仁，以百姓為芻狗。\n天地之間，其猶橐籥乎？\n虛而不屈，動而愈出。\n多言數窮，不如守中。",
+        dichNghia: "",
+        dichVan: "",
+        defaultNote: ""
+    },
+    {
+        num: 6,
+        title: "Thiên địa bất nhân, dĩ vạn vật vi sô cẩu",
+        part: 'dao',
+        partName: 'Đạo Kinh',
+        original: "谷神不死，是謂玄牝。\n玄牝之門，是謂天地根。\n緜緜若存，用之不勤。",
         dichNghia: "",
         dichVan: "",
         defaultNote: ""
